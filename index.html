@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rusto Art — Texture Paintings by Cristina Luque</title>
+<meta name="description" content="Layered texture paintings by Cristina Luque, built from earth, plaster and patience. Studio based between Dublin and Girona. Next pop-up exhibition in Girona.">
+<meta name="keywords" content="Cristina Luque, Rusto, texture art, abstract painting, Seville artist, Dublin artist, Girona exhibition, contemporary texture painting">
+<meta name="author" content="Cristina Luque">
+<link rel="canonical" href="https://rustoart.com/">
+
+<!-- Open Graph (Facebook, WhatsApp, LinkedIn, iMessage previews) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rusto Art — Texture Paintings by Cristina Luque">
+<meta property="og:description" content="Layered texture paintings built from earth, plaster and patience. Based between Seville and Dublin. Next pop-up in Girona.">
+<meta property="og:url" content="https://rustoandcrudo.com/">
+<meta property="og:site_name" content="Rusto Art">
+<meta property="og:image" content="https://rustoandcrudo.com/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rusto Art — Texture Paintings by Cristina Luque">
+<meta name="twitter:description" content="Layered texture paintings built from earth, plaster and patience. Based between Seville and Dublin.">
+<meta name="twitter:image" content="https://rustoandcrudo.com/assets/og-cover.jpg">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+
+<!-- Structured data — helps Google understand this is an artist/visual-artworks site -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Cristina Luque",
+  "alternateName": "Rusto",
+  "jobTitle": "Texture Artist",
+  "url": "https://rustoandcrudo.com/",
+  "sameAs": ["https://instagram.com/rustoandcrudo"],
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Rusto & Crudo"
+  },
+  "homeLocation": [
+    { "@type": "Place", "name": "Seville, Spain" },
+    { "@type": "Place", "name": "Dublin, Ireland" }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   RUSTO ART — Stylesheet
+   Canela Light + Cormorant Garamond
+   ============================================ */
+
+@font-face {
+  font-family: "Canela";
+  src: url("assets/Canela-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+:root {
+  --white: #FBFAF8;
+  --lino: #F3EFE9;
+  --arena: #E8E0D6;
+  --taupe: #B8ADA0;
+  --tierra: #7A6653;
+  --sand: #574940;
+  --carbon: #15130F;
+  --carbon-soft: #211C16;
+
+  /* CTA secundario — Cloud Dancer en reposo, Marrón Taupe en hover */
+  --cloud-dancer: #FBF9F6;
+  --taupe-brown: #5E504C;
+
+  --font-display: "Canela", Georgia, serif;
+  --font-body: "Canela", Georgia, serif;
+  /* Cormorant Garamond SÍ trae 400 y 500 reales. Canela solo tiene Light,
+     así que cualquier peso extra sobre Canela sería falso (trazo engordado
+     por software). Los textos que deben pesar más usan esta variable. */
+  --font-accent: "Cormorant Garamond", Georgia, serif;
+
+  --container: 1280px;
+  --gutter: clamp(20px, 5vw, 72px);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--sand);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+em { font-style: italic; }
+
+::selection { background: var(--sand); color: var(--white); }
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ============ LOADER ============ */
+
+.loader {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 1000;
+  pointer-events: none;
+  animation: loaderForceOpen 0.01s 2s forwards;
+}
+.loader-panel {
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 50%;
+  background: var(--carbon);
+  transition: transform 0.85s cubic-bezier(0.65,0,0.35,1) 0.15s;
+}
+.loader-panel-1 { left: 0; animation: loaderPanel1Open 0.01s 2s forwards; }
+.loader-panel-2 { right: 0; animation: loaderPanel2Open 0.01s 2s forwards; }
+.loader-mark {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 30px;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  animation: loaderMarkFade 0.01s 2s forwards;
+}
+.loader.is-done {
+  transition: visibility 0s 1.1s;
+  visibility: hidden;
+}
+.loader.is-done .loader-panel-1 { transform: translateX(-100%); }
+.loader.is-done .loader-panel-2 { transform: translateX(100%); }
+.loader.is-done .loader-mark { opacity: 0; transition: opacity 0.25s ease; }
+
+/* CSS-only fallback: forces the loader open even if JS never runs */
+@keyframes loaderForceOpen { to { visibility: hidden; } }
+@keyframes loaderPanel1Open { to { transform: translateX(-100%); } }
+@keyframes loaderPanel2Open { to { transform: translateX(100%); } }
+@keyframes loaderMarkFade { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .loader { display: none; }
+}
+
+/* ============ CUSTOM CURSOR ============ */
+
+.cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 500;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  mix-blend-mode: difference;
+}
+.cursor-dot.is-active {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+@media (max-width: 860px), (hover: none) {
+  .cursor-dot { display: none; }
+}
+
+
+/* ============ TYPE UTILITIES ============ */
+
+.section-eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 18px;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 32px;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background 0.35s ease, border-color 0.35s ease, transform 0.15s ease-out;
+  border: 1px solid transparent;
+  cursor: pointer;
+  will-change: transform;
+}
+.btn span { display: inline-block; transition: transform 0.15s ease-out; }
+.btn-light {
+  background: var(--white);
+  color: var(--carbon);
+}
+.btn-light:hover { background: var(--arena); }
+
+.btn-ghost-light {
+  border-color: rgba(251,250,248,0.55);
+  color: var(--white);
+}
+.btn-ghost-light:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+.btn-dark {
+  background: var(--sand);
+  color: var(--white);
+  width: 100%;
+  justify-content: center;
+}
+.btn-dark:hover { background: var(--carbon); }
+
+/* ============ NAV ============ */
+
+.nav {
+  position: fixed;
+  isolation: isolate;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px var(--gutter);
+  gap: 24px;
+  transition: background 0.4s ease, padding 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Velo bajo la barra: garantiza lectura sobre cualquier imagen del hero
+   sin recurrir a mix-blend-mode, que era lo que rompía el contraste. */
+.nav::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgba(21,19,15,0.55) 0%, rgba(21,19,15,0) 100%);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+.nav.is-scrolled {
+  background: rgba(251,250,248,0.94);
+  backdrop-filter: blur(10px);
+  padding: 12px var(--gutter);
+  box-shadow: 0 1px 0 rgba(94,80,76,0.12);
+}
+.nav.is-scrolled::before { opacity: 0; }
+.nav.is-scrolled .nav-mark,
+.nav.is-scrolled .nav-links a { color: var(--sand); }
+.nav.is-scrolled .nav-links a::after { background: var(--sand); }
+.nav.is-scrolled .nav-toggle span { background: var(--sand); }
+
+.nav-mark {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-style: normal;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--white);
+  flex: 0 0 auto;
+  min-width: 100px;
+  max-width: 100px;
+  transition: color 0.4s ease, font-size 0.4s ease;
+}
+.nav.is-scrolled .nav-mark { font-size: clamp(24px, 2.6vw, 32px); }
+
+.nav-links {
+  display: flex;
+  gap: 40px;
+}
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+  position: relative;
+  padding-bottom: 4px;
+  overflow: hidden;
+  display: block;
+  height: 16px;
+}
+.nav-links a span {
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.65,0,0.35,1);
+}
+.nav-links a span::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 100%;
+  left: 0;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 1px;
+  background: var(--white);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover span { transform: translateY(-100%); }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px; height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.nav-toggle span {
+  width: 100%; height: 1.5px;
+  background: var(--white);
+  border-radius: 1px;
+  transition: background 0.4s ease;
+}
+.nav-toggle {
+  padding: 8px;
+  border-radius: 3px;
+  background: rgba(21,19,15,0.30);
+  backdrop-filter: blur(6px);
+}
+.nav.is-scrolled .nav-toggle { background: rgba(94,80,76,0.10); }
+
+.nav-mobile {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: var(--carbon);
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  transform: translateY(-100%);
+  transition: transform 0.45s ease;
+}
+.nav-mobile.open { transform: translateY(0); }
+.nav-mobile a {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-style: italic;
+  color: var(--white);
+}
+
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: flex; }
+}
+
+/* ============ HERO — FULL BLEED ============ */
+
+/* Scopes the sticky/curtain effect to just the hero+gallery pair —
+   without this, .hero's `position: sticky` has no defined boundary
+   and stays pinned relative to the whole document instead of
+   releasing once the gallery curtain has fully covered it. */
+.curtain-wrap {
+  position: relative;
+}
+
+.hero {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--carbon);
+  z-index: 1;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 0;
+}
+.hero-bg-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 60% 40%;
+  filter: saturate(0.85) contrast(1.05);
+  transform: scale(1.04);
+}
+.hero-bg-video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  filter: saturate(0.88) contrast(1.05);
+  transform: scale(1.04);
+}
+.hero-bg-veil {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background:
+    linear-gradient(180deg, rgba(21,19,15,0.55) 0%, rgba(21,19,15,0.35) 35%, rgba(21,19,15,0.94) 100%),
+    linear-gradient(90deg, rgba(21,19,15,0.65) 0%, rgba(21,19,15,0.1) 55%);
+}
+
+.hero-grain {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 1;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--gutter) 100px;
+  max-width: 760px;
+}
+
+.hero-eyebrow {
+  display: block;
+  font-family: var(--font-accent);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--arena);
+  margin-bottom: 26px;
+  overflow: hidden;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  color: var(--white);
+  font-size: clamp(48px, 9vw, 108px);
+  line-height: 1.16;
+  margin-bottom: 50px;
+}
+/* La máscara de la animación (overflow:hidden) recorta en los CUATRO lados.
+   Canela Light itálica tiene descendente larga en la "g" y vuelo lateral en
+   la "V" y la "e", así que "Vantage" se cortaba abajo y a la derecha.
+   Se agranda la caja con padding y se compensa con margen negativo: el
+   recorte se aleja del glifo sin mover nada de sitio. */
+.hero-title-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.04em 0.14em 0.30em 0.08em;
+  margin: 0 -0.14em -0.30em -0.08em;
+}
+.hero-title-italic { font-style: italic; color: var(--arena); }
+
+/* Hero text entrance — pure CSS keyframe animation, no JS dependency.
+   Runs automatically on page load; nothing can leave the text stuck hidden. */
+[data-reveal-text], [data-split-word] {
+  display: inline-block;
+  animation: heroLineIn 0.85s cubic-bezier(0.16,1,0.3,1) both;
+}
+[data-reveal-text] { animation-delay: 0.15s; }
+[data-split-word]:nth-of-type(1) { animation-delay: 0.3s; }
+[data-split-word]:nth-of-type(2) { animation-delay: 0.42s; }
+@keyframes heroLineIn {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+
+.hero-sub {
+  animation: heroFadeIn 0.7s ease both;
+  animation-delay: 0.58s;
+}
+.hero-cta-row {
+  animation: heroFadeIn 0.7s ease both;
+  animation-delay: 0.7s;
+}
+@keyframes heroFadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-sub {
+  font-family: var(--font-accent);
+  font-size: clamp(18px, 2vw, 23px);
+  color: var(--lino);
+  font-weight: 500;
+  max-width: 520px;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 36px;
+  right: var(--gutter);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.hero-scroll-cue span {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+.scroll-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, var(--taupe), transparent);
+  animation: scrollPulse 2.2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@media (max-width: 640px) {
+  .hero-content { padding-bottom: px; }
+  .br-mobile { display: none; }
+  .hero-scroll-cue { display: none; }
+}
+
+
+/* Velo más suave: la obra de fondo tiene que verse. */
+.popup-veil {
+  background: linear-gradient(105deg, rgba(21,19,15,0.72) 0%, rgba(21,19,15,0.42) 46%, rgba(21,19,15,0.14) 100%);
+}
+.popup-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: end;
+  max-width: var(--container);
+  margin: 0 auto;
+  width: 100%;
+}
+.popup-content-left { max-width: 30ch; }
+.popup-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 0.5px solid rgba(255,255,255,0.28);
+}
+.popup-detail {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 0.5px solid rgba(255,255,255,0.28);
+}
+@media (max-width: 900px) {
+  .popup-content { grid-template-columns: 1fr; gap: 36px; align-items: start; }
+  .popup-content-left { max-width: none; }
+  .popup-detail { grid-template-columns: 80px 1fr; }
+}
+
+/* ============ PROCESS — HORIZONTAL SCROLL ============ */
+
+.process {
+  background: var(--carbon);
+  padding: 120px 0 100px;
+  overflow: hidden;
+}
+
+.process-head {
+  padding: 0 var(--gutter);
+  max-width: var(--container);
+  margin: 0 auto 56px;
+}
+.process-eyebrow { color: var(--taupe); }
+.process-heading {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(32px, 4.4vw, 52px);
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 14px;
+}
+.process-heading em { color: var(--taupe); }
+.process-note {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tierra);
+}
+
+.process-steps {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin: 28px 0 22px;
+  padding-top: 22px;
+  border-top: 0.5px solid rgba(184,173,160,0.25);
+}
+.process-step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: none;
+  border: none;
+  color: var(--taupe);
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  padding: 4px 0;
+  transition: color 0.3s ease;
+}
+.step-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--taupe);
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+.process-step.is-active { color: var(--white); }
+.process-step.is-active .step-dot {
+  background: var(--white);
+  border-color: var(--white);
+  transform: scale(1.2);
+}
+.process-step:hover { color: var(--arena); }
+
+.process-track {
+  display: flex;
+  gap: 24px;
+  padding: 0 var(--gutter) 24px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tierra) transparent;
+}
+.process-track::-webkit-scrollbar { height: 5px; }
+.process-track::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); }
+.process-track::-webkit-scrollbar-thumb { background: var(--tierra); border-radius: 4px; }
+
+.process-card {
+  flex: 0 0 clamp(260px, 32vw, 380px);
+  scroll-snap-align: start;
+  background: var(--carbon-soft);
+  border: 0.5px solid rgba(184,173,160,0.15);
+  border-radius: 4px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+}
+.process-card h3 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-style: italic;
+  font-size: 28px;
+  color: var(--white);
+  margin: 18px 0 14px;
+}
+.process-card p {
+  font-size: 15px;
+  color: var(--arena);
+  line-height: 1.7;
+  font-weight: 300;
+}
+.process-num {
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--tierra);
+}
+
+.process-card-img {
+  padding: 0;
+  overflow: hidden;
+}
+.process-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  min-height: 380px;
+}
+
+.process-card-quote {
+  background: var(--sand);
+  justify-content: center;
+  border: none;
+}
+.process-quote-mark {
+  font-family: var(--font-display);
+  font-size: 56px;
+  color: var(--taupe);
+  line-height: 0.6;
+  margin-bottom: 12px;
+}
+.process-card-quote p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--white);
+  line-height: 1.35;
+  margin-bottom: 18px;
+}
+.process-quote-attr {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--taupe);
+}
+
+/* ============ GALLERY — ASYMMETRIC GRID ============ */
+
+.gallery {
+  position: relative;
+  z-index: 2;
+  background: var(--white);
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -30px 70px rgba(21,19,15,0.35);
+  margin-top: -1px;
+}
+
+.gallery-inner {
+  padding: 130px var(--gutter) 100px;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.gallery-head { margin-bottom: 56px; }
+.gallery-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(32px, 4.4vw, 56px);
+  color: var(--sand);
+}
+.gallery-heading em { color: var(--tierra); font-style: normal; }
+
+/* ===== SPOTLIGHT — Object & Archive-style frame/room toggle ===== */
+
+.spotlight {
+  max-width: 720px;
+  margin: 0 auto 90px;
+  font-family: var(--font-body);
+}
+
+.spotlight-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  margin-bottom: 28px;
+}
+.spotlight-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--taupe);
+  transition: color 0.3s ease;
+}
+.spotlight-toggle button.is-active { color: var(--sand); }
+.spotlight-toggle .radio {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--taupe);
+  position: relative;
+  flex-shrink: 0;
+  transition: border-color 0.3s ease;
+}
+.spotlight-toggle button.is-active .radio { border-color: var(--sand); }
+.spotlight-toggle button.is-active .radio::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--sand);
+  transform: translate(-50%, -50%);
+}
+
+.spotlight-stage {
+  position: relative;
+  background: var(--lino);
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 32px;
+}
+.spotlight-img {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.spotlight-img.is-active { opacity: 1; position: relative; z-index: 2; }
+
+.spotlight-specs {
+  border-top: 0.5px solid var(--arena);
+}
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--arena);
+  gap: 20px;
+}
+.spec-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--taupe);
+  flex-shrink: 0;
+}
+.spec-value {
+  font-size: 16px;
+  color: var(--sand);
+  text-align: right;
+}
+.spec-value-title { font-size: 17px; }
+.spec-value-artist { font-family: var(--font-display); font-style: italic; }
+.spec-artist-row { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.spec-signature { height: 26px; width: auto; opacity: 0.85; }
+
+.spec-palette { display: flex; gap: 6px; }
+.swatch { width: 22px; height: 22px; border-radius: 2px; display: inline-block; }
+
+.spotlight-sizes {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 0;
+  flex-wrap: wrap;
+}
+.size-options {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.size-options button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--taupe);
+  font-family: var(--font-body);
+}
+.size-options button.is-active,
+.size-options button.is-active-default { color: var(--sand); }
+.size-options .radio {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  border: 1px solid var(--taupe);
+  position: relative;
+}
+.size-options button.is-active .radio,
+.size-options button.is-active-default .radio { border-color: var(--sand); }
+.size-options button.is-active .radio::after,
+.size-options button.is-active-default .radio::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--sand);
+  transform: translate(-50%, -50%);
+}
+
+.spotlight-cta { width: 100%; margin-top: 12px; justify-content: center; }
+
+@media (max-width: 640px) {
+  .spotlight-toggle { gap: 24px; }
+  .spec-value { font-size: 14px; }
+}
+
+/* ============================================
+   GALLERY — EDITORIAL / CATALOGUE LAYOUT
+   ============================================ */
+
+/* ---- Masthead ---- */
+
+.gal-masthead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 5vw, 80px);
+  align-items: end;
+  padding-bottom: 34px;
+  margin-bottom: clamp(56px, 7vw, 92px);
+  border-bottom: 0.5px solid var(--arena);
+}
+
+.gal-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(34px, 5vw, 62px);
+  line-height: 1.02;
+  color: var(--sand);
+}
+.gal-heading em { color: var(--tierra); font-style: italic; }
+
+.gal-standfirst {
+  font-size: clamp(15px, 1.4vw, 17px);
+  font-style: italic;
+  line-height: 1.75;
+  color: var(--tierra);
+  max-width: 44ch;
+  margin-bottom: 16px;
+}
+.gal-index {
+  font-family: var(--font-accent);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tierra);
+}
+
+/* ---- Plate rows ---- */
+
+.gal-plates {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(72px, 9vw, 140px);
+}
+
+.gal-row {
+  display: grid;
+  gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+.gal-row-7-5 { grid-template-columns: 7fr 5fr; }
+.gal-row-8-4 { grid-template-columns: 8fr 4fr; }
+.gal-row-6-6 { grid-template-columns: 1fr 1fr; }
+
+/* The hang: a plate offset downward, the way work is hung off-baseline on a wall */
+.gal-hang { margin-top: clamp(40px, 7vw, 110px); }
+
+/* ---- Plate ---- */
+
+.gal-plate { position: relative; }
+
+.gal-frame {
+  display: block;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--lino);
+  border-radius: 2px;
+}
+/* Proporciones tomadas de los archivos, no elegidas a ojo:
+   verticales 0,69–0,71 · 004 = 1,49 · 007 = 1,98 · ambientadas 0,93 */
+.gal-frame-portrait  { aspect-ratio: 5 / 7; }   /* 001 002 003 005 006 */
+.gal-frame-landscape { aspect-ratio: 3 / 2; }   /* 004 */
+.gal-frame-pano      { aspect-ratio: 2 / 1; }   /* 007 */
+.gal-frame-square    { aspect-ratio: 1 / 1; }
+.gal-frame-tall      { aspect-ratio: 2 / 3; }
+
+.gal-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gal-plate:hover .gal-frame img { transform: scale(1.03); }
+
+/* ---- Caption — always visible, hairline-ruled like a checklist entry ---- */
+
+.gal-cap {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--arena);
+}
+.gal-cap-ref {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--sand);
+}
+.gal-cap-meta {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--tierra);
+  letter-spacing: 0.01em;
+}
+.gal-cap-status {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  white-space: nowrap;
+}
+.gal-cap-available { color: var(--tierra); }
+
+/* ---- Hover swap — painting to room ---- */
+
+.gal-swap .gal-img-primary,
+.gal-swap .gal-img-hover {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gal-swap .gal-img-primary { opacity: 1; z-index: 1; }
+.gal-swap .gal-img-hover   { opacity: 0; z-index: 2; }
+.gal-swap:hover .gal-img-primary { opacity: 0; }
+.gal-swap:hover .gal-img-hover   { opacity: 1; }
+
+.gal-swap-tag {
+  position: absolute;
+  left: 14px; bottom: 14px;
+  z-index: 3;
+  padding: 6px 12px;
+  border-radius: 2px;
+  background: rgba(21, 19, 15, 0.72);
+  color: var(--white);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.gal-swap:hover .gal-swap-tag { opacity: 1; transform: translateY(0); }
+
+/* ---- Plate call to action ---- */
+
+/* Cloud Dancer en reposo → Marrón Taupe al pasar el ratón.
+   El verde de WhatsApp queda reservado para el botón flotante. */
+.gal-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  padding: 12px 26px;
+  border: 1px solid var(--taupe-brown);
+  border-radius: 2px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cloud-dancer);
+  background: var(--taupe-brown);
+  transition: background 0.35s ease, color 0.35s ease;
+}
+.gal-cta:hover {
+  background: var(--cloud-dancer);
+  color: var(--taupe-brown);
+}
+
+/* Row 3 plates sit on different frames now — align their captions to the top
+   of each figure rather than stretching the shorter one. */
+.gal-row-6-6 .gal-plate { align-self: start; }
+
+/* ---- Standing note beside the wide plate ---- */
+
+.gal-note {
+  align-self: end;
+  padding: 30px 0 12px;
+  border-top: 0.5px solid var(--sand);
+}
+.gal-note-label {
+  display: block;
+  font-family: var(--font-accent);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tierra);
+  margin-bottom: 18px;
+}
+.gal-note-body {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(19px, 2vw, 25px);
+  line-height: 1.35;
+  color: var(--sand);
+  margin-bottom: 18px;
+}
+.gal-note-text {
+  font-family: var(--font-accent);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--sand);
+  margin-bottom: 14px;
+}
+.gal-note-text:last-of-type { margin-bottom: 22px; }
+.gal-note-link {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tierra);
+  border-bottom: 0.5px solid var(--taupe);
+  padding-bottom: 3px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.gal-note-link:hover { color: var(--sand); border-color: var(--sand); }
+
+/* ---- Foot ---- */
+
+.gal-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: clamp(64px, 8vw, 110px);
+  padding-top: 26px;
+  border-top: 0.5px solid var(--arena);
+}
+.gal-foot-note {
+  font-size: 15px;
+  color: var(--tierra);
+}
+.gal-foot-link {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sand);
+  border-bottom: 0.5px solid var(--taupe);
+  padding-bottom: 3px;
+  transition: border-color 0.3s ease;
+}
+.gal-foot-link:hover { border-color: var(--sand); }
+
+/* ---- Responsive ---- */
+
+@media (max-width: 900px) {
+  .gal-masthead { grid-template-columns: 1fr; align-items: start; }
+  .gal-row-7-5,
+  .gal-row-8-4,
+  .gal-row-6-6 { grid-template-columns: 1fr; }
+  .gal-hang { margin-top: 0; }
+  .gal-plates { gap: 56px; }
+  .gal-note { border-top: none; padding-top: 0; }
+}
+
+@media (max-width: 560px) {
+  .gal-cap {
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+  }
+  .gal-cap-meta { grid-column: 1 / -1; }
+}
+
+/* Touch devices: no hover, so show the in-situ shot as a second still image
+   rather than hiding it behind an interaction that never fires. */
+@media (hover: none) {
+  .gal-swap-tag { opacity: 1; transform: none; }
+  .gal-swap .gal-img-hover { opacity: 0; }
+}
+
+
+
+/* ===== PROCESS — cuatro columnas, todo a la vista ===== */
+.process-inner { max-width: var(--container); margin: 0 auto; }
+.process-head { margin-bottom: clamp(40px, 5vw, 68px); }
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(20px, 2.6vw, 40px);
+  align-items: start;
+}
+.p-col { margin: 0; }
+.p-col-frame {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  margin-bottom: 20px;
+}
+.p-col-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.p-col-frame-plain {
+  display: flex; align-items: center; justify-content: center;
+  border: 0.5px solid rgba(255,255,255,0.16);
+}
+.p-col-glyph { font-size: 34px; color: var(--taupe); }
+.p-col-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--taupe);
+  margin-bottom: 8px;
+}
+.p-col-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(20px, 2vw, 26px);
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.p-col-text {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--arena);
+}
+@media (max-width: 900px) {
+  .process-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
+}
+@media (max-width: 520px) {
+  .process-grid { grid-template-columns: 1fr; gap: 40px; }
+  .p-col-frame { aspect-ratio: 16 / 10; }
+}
+
+/* ============ POP-UP — FULL BLEED ============ */
+
+.popup {
+  position: relative;
+  height: 92vh;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.popup-bg { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; }
+.popup-bg-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.popup-veil {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(100deg, rgba(21,19,15,0.92) 0%, rgba(21,19,15,0.78) 45%, rgba(21,19,15,0.4) 100%);
+}
+.popup-veil-heavy {
+  background: linear-gradient(100deg, rgba(21,19,15,0.97) 0%, rgba(21,19,15,0.92) 55%, rgba(21,19,15,0.75) 100%);
+}
+
+.popup-content {
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--gutter);
+  max-width: 620px;
+}
+
+.popup-eyebrow {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 20px;
+}
+.popup-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(56px, 10vw, 130px);
+  color: var(--white);
+  line-height: 0.95;
+  margin-bottom: 24px;
+}
+.popup-sub {
+  font-size: 18px;
+  color: var(--arena);
+  font-weight: 300;
+  max-width: 420px;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.popup-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
+  padding: 28px 0;
+  border-top: 0.5px solid rgba(184,173,160,0.3);
+  border-bottom: 0.5px solid rgba(184,173,160,0.3);
+}
+.popup-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+.popup-detail-label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  flex-shrink: 0;
+  padding-top: 3px;
+}
+.popup-detail-value {
+  font-size: 16px;
+  color: var(--white);
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .popup-detail { flex-direction: column; gap: 4px; }
+  .popup-detail-value { text-align: left; }
+}
+
+/* ============ PLACED ============ */
+
+.placed {
+  background: var(--lino);
+  padding: 110px var(--gutter) 100px;
+}
+.placed-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.placed-head {
+  margin-bottom: 48px;
+}
+.placed-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(30px, 4.4vw, 52px);
+  color: var(--sand);
+  margin-bottom: 8px;
+}
+.placed-sub {
+  font-size: 16px;
+  color: var(--tierra);
+}
+
+/* Horizontal scroll track — Zara-style */
+.placed-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--taupe) transparent;
+  padding: 0 var(--gutter) 24px;
+  cursor: grab;
+}
+.placed-scroll::-webkit-scrollbar { height: 3px; }
+.placed-scroll::-webkit-scrollbar-thumb { background: var(--taupe); border-radius: 2px; }
+.placed-scroll.is-dragging { cursor: grabbing; }
+
+.placed-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+}
+.placed-item {
+  flex: 0 0 clamp(280px, 30vw, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.placed-img-wrap {
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--lino);
+}
+.placed-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.placed-item:hover .placed-img-wrap img { transform: scale(1.04); }
+.placed-img-placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--arena);
+}
+.placed-info { display: flex; flex-direction: column; gap: 6px; }
+.placed-review {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--sand);
+  line-height: 1.5;
+}
+.placed-client {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--taupe);
+}
+
+
+/* ===== PLACED — dos columnas asimétricas: retrato + apaisada =====
+   La foto 1 es vertical y la 2 es horizontal. En vez de forzar el mismo
+   marco (que recortaba la apaisada), cada una recibe su propia proporción
+   y la columna se reparte 5/7 para que las dos respiren. */
+.placed-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(28px, 4vw, 60px);
+  align-items: start;
+}
+.placed-card { margin: 0; }
+.placed-frame {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--lino);
+}
+.placed-frame img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+}
+/* La segunda foto es apaisada: marco horizontal y "contain" para que se vea
+   entera, sin recorte. El fondo lino hace de passe-partout si sobra aire. */
+.placed-frame-wide {
+  aspect-ratio: 3 / 2;
+  background: var(--lino);
+}
+.placed-frame-wide img {
+  object-fit: contain;
+  object-position: center;
+}
+
+.placed-cap {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 0.5px solid var(--arena);
+}
+.placed-review {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(17px, 1.8vw, 21px);
+  line-height: 1.55;
+  color: var(--sand);
+  margin-bottom: 12px;
+  max-width: 34ch;
+}
+.placed-client {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+.placed-foot {
+  display: flex; justify-content: space-between; align-items: baseline;
+  gap: 24px; flex-wrap: wrap;
+  margin-top: clamp(48px, 6vw, 80px);
+  padding-top: 26px;
+  border-top: 0.5px solid var(--arena);
+}
+.placed-foot-note { font-size: 15px; color: var(--tierra); }
+.placed-foot-link {
+  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--sand);
+  border-bottom: 0.5px solid var(--taupe);
+  padding-bottom: 3px;
+  transition: border-color 0.3s ease;
+}
+.placed-foot-link:hover { border-color: var(--sand); }
+.placed-head { margin-bottom: clamp(36px, 5vw, 60px); }
+
+@media (max-width: 760px) {
+  .placed-grid { grid-template-columns: 1fr; gap: 44px; }
+  .placed-frame-wide { aspect-ratio: 4 / 3; }
+}
+
+/* ============ ABOUT ============ */
+
+.about {
+  padding: 110px var(--gutter) 100px;
+  background: var(--white);
+}
+/* "About" a tamaño de titular. Regla acotada a .about-text-col para que
+   el eyebrow "Gallery" siga pequeño. A este cuerpo el tracking amplio
+   estorba, por eso baja de 0.24em a 0.1em. */
+.about-text-col .section-eyebrow {
+  font-family: var(--font-accent);
+  font-size: clamp(26px, 3.6vw, 42px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--tierra);
+  margin-bottom: 24px;
+}
+
+.about-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(40px, 6vw, 100px);
+  align-items: start;
+}
+.about-img-wrap {
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  background: var(--lino);
+}
+.about-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 3.5vw, 44px);
+  color: var(--sand);
+  margin-bottom: 4px;
+}
+.about-role {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 24px;
+}
+.about-bio {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--tierra);
+  margin-bottom: 32px;
+  max-width: 520px;
+}
+
+.about-heading em { font-style: italic; }
+.about-lead {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.4;
+  color: var(--sand);
+  margin-bottom: 20px;
+}
+.about-lead-sm {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--sand);
+  margin-bottom: 12px;
+}
+.about-bio + .about-divider { margin-top: 28px; }
+.about-more {
+  display: inline-block;
+  margin-top: 34px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sand);
+  border-bottom: 0.5px solid var(--taupe);
+  padding-bottom: 3px;
+  transition: border-color 0.3s ease;
+}
+.about-more:hover { border-color: var(--sand); }
+
+.about-divider {
+  width: 32px;
+  height: 0.5px;
+  background: var(--arena);
+  margin: 28px 0;
+}
+.about-sub-heading {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--sand);
+  margin-bottom: 14px;
+}
+.about-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.about-list li {
+  font-size: 15px;
+  color: var(--sand);
+  padding-left: 14px;
+  position: relative;
+}
+.about-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--taupe);
+  font-size: 12px;
+}
+@media (max-width: 900px) {
+  .about-inner { grid-template-columns: 1fr; }
+  .about-img-wrap { max-width: 340px; }
+}
+
+/* ============ CONTACT ============ */
+
+.contact {
+  padding: 130px var(--gutter) 120px;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(40px, 6vw, 100px);
+}
+
+.contact-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.12;
+  margin-bottom: 28px;
+  color: var(--sand);
+}
+
+.contact-body {
+  font-size: 17px;
+  color: var(--tierra);
+  max-width: 460px;
+  margin-bottom: 40px;
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.contact-link {
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0;
+  border-top: 0.5px solid var(--arena);
+}
+.contact-link:last-child { border-bottom: 0.5px solid var(--arena); }
+.contact-link-label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+.contact-link-value {
+  font-size: 16px;
+  color: var(--sand);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: var(--lino);
+  padding: clamp(28px, 4vw, 44px);
+  border-radius: 4px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.form-field span {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+.form-field input,
+.form-field textarea {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--sand);
+  background: var(--white);
+  border: 0.5px solid var(--arena);
+  border-radius: 2px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid var(--sand);
+  outline-offset: 1px;
+}
+
+/* Honeypot — invisible to humans, catches simple spam bots */
+.hp-field {
+  position: absolute;
+  width: 1px; height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-status {
+  font-size: 13px;
+  color: var(--tierra);
+  text-align: center;
+  min-height: 18px;
+}
+.form-status.is-error { color: #A8453A; }
+
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+/* ============ FAQ ACCORDION ============ */
+
+.faq {
+  padding: 110px var(--gutter) 100px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.faq-head { margin-bottom: 48px; }
+.faq-heading {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(30px, 4vw, 46px);
+  color: var(--sand);
+}
+.faq-heading em { color: var(--tierra); font-style: normal; }
+
+.faq-list { display: flex; flex-direction: column; }
+
+.faq-item {
+  border-top: 0.5px solid var(--arena);
+}
+.faq-item:last-child { border-bottom: 0.5px solid var(--arena); }
+
+.faq-q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 24px 0;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--sand);
+}
+.faq-icon {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--taupe);
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.65,0,0.35,1);
+  line-height: 1;
+}
+.faq-item.is-open .faq-icon { transform: rotate(45deg); }
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s cubic-bezier(0.65,0,0.35,1);
+}
+.faq-item.is-open .faq-a { max-height: 220px; }
+.faq-a p {
+  padding-bottom: 26px;
+  font-size: 16px;
+  color: var(--tierra);
+  max-width: 600px;
+  line-height: 1.7;
+}
+.faq-a a { color: var(--sand); border-bottom: 1px solid var(--taupe); }
+
+/* ============ FOOTER ============ */
+
+.footer {
+  background: var(--carbon);
+  color: var(--arena);
+  padding: 60px var(--gutter) 36px;
+  text-align: center;
+}
+.footer-mark {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-size: 30px;
+  letter-spacing: 0.01em;
+  color: var(--white);
+  display: block;
+  margin-bottom: 10px;
+}
+.footer-tagline {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 20px;
+}
+.footer-signature {
+  height: 52px;
+  width: auto;
+  margin: 0 auto 18px;
+  display: block;
+  opacity: 0.92;
+}
+.footer-handles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--arena);
+  margin-bottom: 22px;
+}
+.footer-dot { color: var(--tierra); }
+.footer-copy {
+  font-size: 12px;
+  color: var(--tierra);
+}
+
+/* ============ SCROLL REVEAL ============ */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered group reveal — same fade-up, tuned with the cubic-bezier(.25,.1,.25,1)
+   curve for a slightly snappier "premium" feel on grouped items (grid cells,
+   FAQ rows, process steps) where each one fires with an incremental delay from JS. */
+[data-stagger] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.25,0.1,0.25,1), transform 0.7s cubic-bezier(0.25,0.1,0.25,1);
+}
+[data-stagger].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ FOCUS VISIBILITY ============ */
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--sand);
+  outline-offset: 3px;
+}
+
+/* ===== WhatsApp flotante ===== */
+.btn-whatsapp-flotante {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: #111b21;
+  color: #FFFFFF !important;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+}
+.btn-whatsapp-flotante:hover {
+  background-color: #25d366;
+  transform: scale(1.05);
+}
+@media (max-width: 700px) {
+  .btn-whatsapp-flotante { width: 52px; height: 52px; bottom: 16px; right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div class="loader" id="loader">
+  <div class="loader-panel loader-panel-1"></div>
+  <div class="loader-panel loader-panel-2"></div>
+  <span class="loader-mark">Rusto</span>
+</div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div class="cursor-dot" id="cursorDot"><span>View</span></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a href="#home" class="nav-mark">Rusto</a>
+  <div class="nav-links">
+    <a href="#home"><span data-text="Home">Home</span></a>
+    <a href="gallery.html"><span data-text="Gallery">Gallery</span></a>
+    <a href="#exhibit"><span data-text="Exhibit">Exhibit</span></a>
+    <a href="#placed"><span data-text="Placed">Placed</span></a>
+    <a href="about.html"><span data-text="About">About</span></a>
+    <a href="#contact"><span data-text="Contact">Contact</span></a>
+  </div>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+    <span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-mobile" id="navMobile">
+  <a href="#home">Home</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="#exhibit">Exhibit</a>
+  <a href="#placed">Placed</a>
+  <a href="about.html">About</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- ============ HOME — FULL BLEED HERO ============ -->
+<div class="curtain-wrap">
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="assets/grid007.jpg" alt="" class="hero-bg-img">
+    <div class="hero-bg-veil"></div>
+  </div>
+
+  <div class="hero-grain"></div>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow" data-reveal-text>Texture Art · Cristina Luque</span>
+    <h1 class="hero-title">
+      <span class="hero-title-line" data-split-word>Beyond</span>
+
+      <span class="hero-title-line hero-title-italic" data-split-word>Vantage</span>
+    </h1>
+    <p class="hero-sub">Perspective changes everything -<br class="br-mobile"> Abstract artworks that reinterpret the Earth from an aerial perspective.
+</p>
+    <div class="hero-cta-row">
+      <a href="gallery.html" class="btn btn-light magnetic"><span>View the gallery</span></a>
+      <a href="#placed" class="btn btn-ghost-light magnetic"><span>Placed →</span></a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ GALLERY — EDITORIAL / CATALOGUE ============ -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+
+    <header class="gal-masthead">
+      <div class="gal-masthead-title">
+        <span class="section-eyebrow">Gallery</span>
+        <h2 class="gal-heading">Selected <em>works.</em></h2>
+      </div>
+      <div class="gal-masthead-note">
+        <p class="gal-standfirst">
+          Abstract artworks that reinterpret the Earth from an aerial perspective —
+
+
+        </p>
+         <p class="gal-standfirst">
+          
+Handcrafted using wooden structures, natural pigments, and rich textures, each piece transcends decoration, inviting you to pause, reflect, and discover a new way of seeing the world.
+
+        </p>
+        <p class="gal-index">Works · Girona  &amp; Dublin studio · 2026</p>
+      </div>
+    </header>
+
+    <div class="gal-plates">
+
+      <!-- Row 1 — portrait plate leading, landscape hung lower -->
+      <div class="gal-row gal-row-7-5">
+    <figure class="gal-plate gal-swap" data-cursor="view">
+          <a href="gallery/001.html" class="gal-frame gal-frame-portrait">
+            <img src="assets/001.webp" alt="Rusto No. 001 — texture painting by Cristina Luque" class="gal-img-primary">
+            <img src="assets/001-living.webp" alt="Rusto No. 001 hung in a living room" class="gal-img-hover">
+          </a>
+          <figcaption class="gal-cap">
+            <span class="gal-cap-ref">Rusto No. 001</span>
+            <span class="gal-cap-meta">“The threshold of perception”</span>
+            <span class="gal-cap-status gal-cap-available">Available</span>
+          </figcaption>
+          <a href="https://wa.me/34638766194?text=Hi%21%20I%27m%20interested%20in%20Rusto%20No.%20001%20%E2%80%94%20%E2%80%9CThe%20threshold%20of%20perception%E2%80%9D%20%2890%20%C3%97%2060%20cm%29%20and%20would%20like%20more%20information." class="gal-cta" target="_blank" rel="noopener noreferrer">Ask about this piece</a>
+        </figure>
+
+      <figure class="gal-plate gal-swap" data-cursor="view">
+          <a href="gallery/002.html" class="gal-frame gal-frame-portrait">
+            <img src="assets/002.webp" alt="Rusto No. 002 — texture painting by Cristina Luque" class="gal-img-primary">
+            <img src="assets/002-living.webp" alt="Rusto No. 002 hung in a living room" class="gal-img-hover">
+          </a>
+          <figcaption class="gal-cap">
+            <span class="gal-cap-ref">Rusto No. 002</span>
+            <span class="gal-cap-meta">“What Remains After Transformation”</span>
+            <span class="gal-cap-status gal-cap-available">Available</span>
+          </figcaption>
+          <a href="https://wa.me/34638766194?text=Hi%21%20I%27m%20interested%20in%20Rusto%20No.%20002%20%E2%80%94%20%E2%80%9CWhat%20Remains%20After%20Transformation%E2%80%9D%20%2890%20%C3%97%2060%20cm%29%20and%20would%20like%20more%20information." class="gal-cta" target="_blank" rel="noopener noreferrer">Ask about this piece</a>
+        </figure>
+      </div>
+
+      <!-- Row 2 — wide plate with a standing note beside it -->
+      <div class="gal-row gal-row-8-4">
+        <figure class="gal-plate gal-swap gal-hang" data-cursor="view">
+          <a href="gallery.html" class="gal-frame gal-frame-pano">
+            <img src="assets/007.webp" alt="Rusto No.007 — texture painting by Cristina Luque" class="gal-img-primary">
+            <img src="assets/007-Bigliving.webp" alt="Rusto No. 007 hung in a living room" class="gal-img-hover">
+          </a>
+          <figcaption class="gal-cap">
+            <span class="gal-cap-ref">Rusto No.007</span>
+            <span class="gal-cap-meta">“The moment when essence emerges through the fractured surface”</span>
+            <span class="gal-cap-status">Placed</span>
+          </figcaption>
+        </figure>
+
+        <aside class="gal-note">
+          <span class="gal-note-label">Material</span>
+          <p class="gal-note-body">Where Nature Takes Shape.</p>
+          <p class="gal-note-text">Rusto's artworks are handcrafted on wooden structures,
+          featuring richly textured surfaces that bring depth and character, finished with
+          natural pigments.</p>
+          <p class="gal-note-text">No two surfaces are alike. Their irregularities are part
+          of the creative process, reflecting the authenticity of handmade craftsmanship.</p>
+          <p class="gal-note-text">Unique and customizable pieces that preserve the essence
+          of materiality and the imperfect beauty of nature.</p>
+          <a href="about.html" class="gal-note-link">Discover the material →</a>
+        </aside>
+      </div>
+
+      <!-- Row 3 — the two available works; hover shows each one hung in a room -->
+      <div class="gal-row gal-row-8-4">
+       <figure class="gal-plate gal-swap gal-hang" data-cursor="view">
+          <a href="gallery/004.html" class="gal-frame gal-frame-landscape">
+            <img src="assets/004.webp" alt="Rusto No. 004 hung on a white wall — texture painting by Cristina Luque" class="gal-img-primary">
+            <img src="assets/004-BigLiving.webp" alt="Rusto No. 004 hung in a living room" class="gal-img-hover">
+          </a>
+          <figcaption class="gal-cap">
+            <span class="gal-cap-ref">Rusto No. 004</span>
+            <span class="gal-cap-meta">“The Space Between Illusion and Reality”</span>
+            <span class="gal-cap-status gal-cap-available">Available</span>
+          </figcaption>
+          <a href="https://wa.me/34638766194?text=Hi%21%20I%27m%20interested%20in%20Rusto%20No.%20004%20%E2%80%94%20%E2%80%9CThe%20Space%20Between%20Illusion%20and%20Reality%E2%80%9D%20%28100%20%C3%97%20150%20cm%29%20and%20would%20like%20more%20information." class="gal-cta" target="_blank" rel="noopener noreferrer">Ask about this piece</a>
+        </figure>
+
+        <figure class="gal-plate gal-swap gal-hang" data-cursor="view">
+          <a href="gallery.html" class="gal-frame gal-frame-portrait">
+            <img src="assets/006.webp" alt="Rusto No. 006 — texture painting by Cristina Luque" class="gal-img-primary">
+            <img src="assets/006-Bigliving.webp" alt="Rusto No. 006 hung in a living room" class="gal-img-hover">
+            <span class="gal-swap-tag">In situ</span>
+          </a>
+          <figcaption class="gal-cap">
+            <span class="gal-cap-ref">Rusto No. 006</span>
+            <span class="gal-cap-meta">“The bond that endures through time, distance, and change.”</span>
+            <span class="gal-cap-status">Placed</span>
+          </figcaption>
+        </figure>
+      </div>
+
+    </div>
+
+    <div class="gal-foot">
+      <span class="gal-foot-note">More works in the studio archive.</span>
+      <a href="gallery.html" class="gal-foot-link">View all works →</a>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<!-- ============ PROCESS — HORIZONTAL SCROLL ============ -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="process-head">
+      <span class="section-eyebrow process-eyebrow">The Process</span>
+      <h2 class="process-heading">Layer. Rest.<br><em>Reveal.</em></h2>
+    </div>
+
+    <div class="process-grid">
+
+      <article class="p-col">
+        <div class="p-col-frame">
+          <img src="assets/process-ground.jpg" alt="Ground — wooden structure prepared by Cristina Luque" loading="lazy">
+        </div>
+        <span class="p-col-num">I</span>
+        <h3 class="p-col-title">Ground</h3>
+        <p class="p-col-text">The wooden structure is prepared and primed by hand.
+        The surface begins as pure possibility — no shortcuts at this stage.</p>
+      </article>
+
+      <article class="p-col">
+        <div class="p-col-frame">
+          <img src="assets/process-texture.jpg" alt="Texture — plaster and relief applied by Cristina Luque" loading="lazy">
+        </div>
+        <span class="p-col-num">II</span>
+        <h3 class="p-col-title">Texture</h3>
+        <p class="p-col-text">Layers are built up by hand, one over the other.
+        Each coat is left to dry before the next — days, not hours.</p>
+      </article>
+
+      <article class="p-col">
+        <div class="p-col-frame">
+          <img src="assets/process-pigments.jpg" alt="Pigment — natural earth pigments used by Cristina Luque" loading="lazy">
+        </div>
+        <span class="p-col-num">III</span>
+        <h3 class="p-col-title">Pigment</h3>
+        <p class="p-col-text">Natural pigments are worked into the wet surface.
+        Never a brush — the material decides where colour pools.</p>
+      </article>
+
+      <article class="p-col">
+        <div class="p-col-frame p-col-frame-plain">
+          <span class="p-col-glyph">&#9992;</span>
+        </div>
+        <span class="p-col-num">IV</span>
+        <h3 class="p-col-title">Shipping</h3>
+        <p class="p-col-text">Shipped worldwide, flat-packed and fully insured.
+        Each piece is wrapped by hand to protect the surface texture.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXHIBIT — FULL BLEED ============ -->
+<section class="popup" id="exhibit">
+  <div class="popup-bg">
+    <img src="assets/exhibit-bg.jpg" alt="" class="popup-bg-img">
+    <div class="popup-veil"></div>
+  </div>
+
+  <div class="popup-content">
+    <div class="popup-content-left">
+      <span class="popup-eyebrow">Exhibition</span>
+      <h2 class="popup-title">Exhibit</h2>
+      <p class="popup-sub">Texture Art by Cristina Luque — an intimate showing
+      of new work before it travels anywhere else.</p>
+    </div>
+
+    <div class="popup-details">
+      <div class="popup-detail">
+        <span class="popup-detail-label">Where</span>
+        <span class="popup-detail-value">Grava · Carrer de la Font, 7 — Pals</span>
+      </div>
+      <div class="popup-detail">
+        <span class="popup-detail-label">When</span>
+        <span class="popup-detail-value">23–25 July · 19.00 h</span>
+      </div>
+      <div class="popup-detail">
+        <span class="popup-detail-label">What</span>
+        <span class="popup-detail-value">New texture works, shown unframed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLACED ============ -->
+<section class="placed" id="placed">
+  <div class="placed-inner">
+    <div class="placed-head">
+      <span class="section-eyebrow">In their homes</span>
+      <h2 class="placed-heading">Placed.</h2>
+      <p class="placed-sub">Works that found their people.</p>
+    </div>
+  </div>
+
+  <div class="placed-inner">
+    <div class="placed-grid">
+
+      <figure class="placed-card">
+        <div class="placed-frame">
+          <img src="assets/placed-enma-bruno.jpg" alt="Enma and Bruno with their Rusto painting, Dublin" loading="lazy">
+        </div>
+        <figcaption class="placed-cap">
+          <p class="placed-review">&ldquo;We knew it was ours the moment we saw it. It lives perfectly in our home.&rdquo;</p>
+          <span class="placed-client">Enma &amp; Bruno &middot; Dublin, IE</span>
+        </figcaption>
+      </figure>
+
+      <figure class="placed-card">
+        <div class="placed-frame placed-frame-wide">
+          <img src="assets/ali.webp" alt="A Rusto piece placed in a Dublin living room" loading="lazy">
+        </div>
+        <figcaption class="placed-cap">
+          <p class="placed-review">&ldquo;The scale, the texture &mdash; nothing like it. It transforms the whole room.&rdquo;</p>
+          <span class="placed-client">Alicia &middot; Dublin, IE</span>
+        </figcaption>
+      </figure>
+
+    </div>
+
+    <div class="placed-foot">
+      <span class="placed-foot-note">Every piece is an original, made once.</span>
+      <a href="#contact" class="placed-foot-link">Ask about a commission &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="about-inner">
+
+    <div class="about-image-col">
+      <div class="about-img-wrap">
+        <img src="assets/cristina.jpg" alt="Cristina Luque beside one of her large-format texture paintings" class="about-photo">
+      </div>
+    </div>
+
+    <div class="about-text-col">
+      <span class="section-eyebrow">About</span>
+      <h2 class="about-heading">Rusto — <em>Beyond Vantage</em></h2>
+      <p class="about-lead">Perspective changes everything.</p>
+      <p class="about-bio">
+        Abstract artworks that reinterpret the Earth from an aerial perspective.
+        Handcrafted using wooden structures, natural pigments, and rich textures,
+        each piece transcends decoration, inviting you to pause, reflect, and
+        discover a new way of seeing the world.
+      </p>
+
+      <div class="about-divider"></div>
+
+      <h3 class="about-sub-heading">Beyond Vantage</h3>
+      <p class="about-lead-sm">A way of seeing. A way of living.</p>
+      <p class="about-bio">
+        Changing your perspective reveals new forms, new connections, and new
+        possibilities. Beyond Vantage is the philosophy behind every Rusto piece,
+        inviting you to see the world beyond the obvious.
+      </p>
+
+      <div class="about-divider"></div>
+
+      <h3 class="about-sub-heading">Rusto</h3>
+      <p class="about-lead-sm">An Artistic Language Inspired by the Earth.</p>
+      <p class="about-bio">
+        Rusto is not a found word. It is a word created to define a distinctive
+        artistic language. Inspired by geological formations and natural phenomena,
+        it transforms the Earth into abstract compositions where materiality,
+        texture, and relief take center stage.
+      </p>
+
+      <a href="about.html" class="about-more">Read the full story &rarr;</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <span class="section-eyebrow">Contact</span>
+      <h2 class="contact-heading">Let's start<br><em>a conversation.</em></h2>
+      <p class="contact-body">
+        For commissions, gallery enquiries, or questions about a specific
+        piece — reach out directly. Cristina replies to every message herself.
+      </p>
+
+      <div class="contact-links">
+        <a href="mailto:hello@rustoart.com" class="contact-link">
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-value">hello@rustoart.com</span>
+        </a>
+        <a href="https://instagram.com/rusto.art" class="contact-link">
+          <span class="contact-link-label">Instagram</span>
+          <span class="contact-link-value">@rusto.art</span>
+        </a>
+        <div class="contact-link">
+          <span class="contact-link-label">Studio</span>
+          <span class="contact-link-value">Dublin, IE — Girona, ES</span>
+        </div>
+      </div>
+    </div>
+
+    <form action="https://api.web3forms.com/submit" method="POST" class="contact-form" id="contactForm">
+      <!-- WEB3FORMS — conectado. Los mensajes llegan a hello@rustoart.com.
+           Esta clave es pública por diseño: viaja en el HTML del navegador y
+           solo sirve para enrutar el envío al buzón. No da acceso a nada más.
+           Se gestiona desde la cuenta de web3forms.com de hello@rustoart.com. -->
+      <input type="hidden" name="access_key" value="00708910-8538-479d-9ebc-3390138459fb">
+      <!-- Opcional: descomenta para volver a tu web tras enviar
+      <input type="hidden" name="redirect" value="https://rustoart.com/gracias.html"> -->
+      <input type="hidden" name="subject" value="Rusto Art — New Inquiry">
+      <input type="hidden" name="from_name" value="Rusto Art website">
+      <!-- Honeypot spam protection — stays empty and hidden, bots fill it -->
+      <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off">
+
+      <label class="form-field">
+        <span>Name</span>
+        <input type="text" name="name" required>
+      </label>
+      <label class="form-field">
+        <span>Email</span>
+        <input type="email" name="email" required>
+      </label>
+      <label class="form-field">
+        <span>Message</span>
+        <textarea name="message" rows="4" required></textarea>
+      </label>
+      <button type="submit" class="btn btn-dark">Send message</button>
+      <p class="form-status" id="formStatus"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <span class="footer-mark">Rusto</span>
+  <p class="footer-tagline">Texture Art by Cristina Luque</p>
+  <img src="assets/signature-light.png" alt="Cristina Luque signature" class="footer-signature">
+  <div class="footer-handles">
+    <span>@rustoandcrudo</span>
+    <span class="footer-dot">·</span>
+    <span>rustoart.com</span>
+  </div>
+  <p class="footer-copy">© 2026 Cristina Luque. All works reserved.</p>
+</footer>
+
+<script>
+// ============================================
+// RUSTO ART — Interactions
+// ============================================
+
+// ============ NAV — cambia a fondo claro al salir del hero ============
+(function () {
+  const nav = document.getElementById('nav');
+  if (!nav) return;
+  const hero = document.getElementById('home');
+  const trigger = () => (hero ? hero.offsetHeight - 90 : 200);
+  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > trigger());
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
+// ============ PAGE LOADER ============
+const loader = document.getElementById('loader');
+
+function revealPage() {
+  if (loader.classList.contains('is-done')) return;
+  loader.classList.add('is-done');
+}
+
+if (document.readyState === 'complete') {
+  setTimeout(revealPage, 200);
+} else {
+  window.addEventListener('load', () => setTimeout(revealPage, 200));
+}
+// Hard fallback no matter what — guarantees the loader curtain never gets stuck closed
+setTimeout(revealPage, 1200);
+document.addEventListener('DOMContentLoaded', () => setTimeout(revealPage, 600));
+
+// ============ CUSTOM CURSOR ============
+const cursorDot = document.getElementById('cursorDot');
+const isTouchDevice = window.matchMedia('(hover: none)').matches;
+
+if (cursorDot && !isTouchDevice) {
+  let mouseX = 0, mouseY = 0;
+  let dotX = 0, dotY = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function animateCursor() {
+    dotX += (mouseX - dotX) * 0.18;
+    dotY += (mouseY - dotY) * 0.18;
+    const scale = cursorDot.classList.contains('is-active') ? 1 : 0.4;
+    cursorDot.style.transform = `translate(${dotX}px, ${dotY}px) translate(-50%, -50%) scale(${scale})`;
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  const cursorTargets = document.querySelectorAll('[data-cursor="view"]');
+  cursorTargets.forEach(el => {
+    el.addEventListener('mouseenter', () => cursorDot.classList.add('is-active'));
+    el.addEventListener('mouseleave', () => cursorDot.classList.remove('is-active'));
+  });
+}
+
+// ============ MOBILE NAV ============
+const navToggle = document.getElementById('navToggle');
+const navMobile = document.getElementById('navMobile');
+
+if (navToggle && navMobile) {
+  navToggle.addEventListener('click', () => {
+    navMobile.classList.toggle('open');
+  });
+
+  navMobile.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navMobile.classList.remove('open'));
+  });
+}
+
+// ============ MAGNETIC BUTTONS ============
+const magneticButtons = document.querySelectorAll('.magnetic');
+if (!isTouchDevice) {
+  magneticButtons.forEach(btn => {
+    const span = btn.querySelector('span');
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.22}px, ${y * 0.32}px)`;
+      if (span) span.style.transform = `translate(${x * 0.1}px, ${y * 0.15}px)`;
+    });
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = 'translate(0, 0)';
+      if (span) span.style.transform = 'translate(0, 0)';
+    });
+  });
+}
+
+// ============ SCROLL REVEAL — single elements ============
+const revealTargets = document.querySelectorAll(
+  '.gallery-head, .contact-left, .contact-form, .process-head, .spotlight-toggle, .spotlight-stage, .popup-content, .placed-head, .about-text-col, .about-image-col'
+);
+revealTargets.forEach(el => el.setAttribute('data-reveal', ''));
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+revealTargets.forEach(el => revealObserver.observe(el));
+
+// ============ SCROLL REVEAL — staggered groups ============
+// Each element in the group fades in with an incremental delay (index * STAGGER_MS),
+// instead of all at once. Mirrors the Eme Studios pattern: cubic-bezier easing,
+// low threshold so it triggers early, and unobserve() after animating once.
+function staggerReveal(selector, staggerMs = 90, threshold = 0.15) {
+  const items = document.querySelectorAll(selector);
+  if (!items.length) return;
+
+  items.forEach(el => el.setAttribute('data-stagger', ''));
+
+  const list = Array.from(items);
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const i = list.indexOf(entry.target);
+        setTimeout(() => entry.target.classList.add('is-visible'), i * staggerMs);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold, rootMargin: '0px 0px -40px 0px' });
+
+  list.forEach(el => observer.observe(el));
+}
+
+staggerReveal('.gal-plate', 110, 0.15);
+staggerReveal('.process-step', 60, 0.3);
+staggerReveal('.process-card', 100, 0.15);
+staggerReveal('.spec-row', 70, 0.3);
+staggerReveal('.placed-item', 100, 0.2);
+
+// ============ CONTACT FORM (demo handler) ============
+// ============ CONTACT FORM — Web3Forms ============
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = contactForm.querySelector('button[type="submit"]');
+    if (!btn) return;
+
+    const accessKey = contactForm.querySelector('input[name="access_key"]')?.value;
+    const original = btn.textContent;
+
+    if (!accessKey || accessKey === 'YOUR_ACCESS_KEY_HERE') {
+      if (formStatus) {
+        formStatus.textContent = 'Form not connected yet — add your Web3Forms access key.';
+        formStatus.classList.add('is-error');
+      }
+      return;
+    }
+
+    btn.textContent = 'Sending…';
+    btn.disabled = true;
+    if (formStatus) { formStatus.textContent = ''; formStatus.classList.remove('is-error'); }
+
+    try {
+      const formData = new FormData(contactForm);
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: formData
+      });
+      const result = await response.json();
+
+      if (result.success) {
+        btn.textContent = 'Message sent';
+        if (formStatus) formStatus.textContent = "Thanks — Cristina will reply soon.";
+        contactForm.reset();
+        // Lleva a la página de confirmación. El envío ya se completó, así que
+        // si esta línea se quita, el formulario sigue funcionando igual y solo
+        // se muestra el mensaje de arriba.
+        window.location.href = 'gracias.html';
+      } else {
+        throw new Error(result.message || 'Submission failed');
+      }
+    } catch (err) {
+      btn.textContent = original;
+      if (formStatus) {
+        formStatus.textContent = 'Something went wrong — please try again or email directly.';
+        formStatus.classList.add('is-error');
+      }
+    } finally {
+      btn.disabled = false;
+      setTimeout(() => { btn.textContent = original; }, 3000);
+    }
+  });
+}
+
+// El carrusel de Process y el scroll de Placed se sustituyeron por
+// retículas CSS: ya no hay track que arrastrar.
+
+</script>
+
+<a href="https://wa.me/34638766194?text=Hi%21%20I%27m%20interested%20in%20your%20artwork%20and%20would%20like%20more%20information."
+   class="btn-whatsapp-flotante" target="_blank" rel="noopener noreferrer"
+   aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 720 720" width="26" height="26" fill="#FFFFFF" aria-hidden="true">
+    <path d="M360,0C161.18,0,0,161.18,0,360c0,65.41,17.45,126.75,47.94,179.61L0,720l187.02-44.21c51.34,28.18,110.28,44.21,172.98,44.21,198.82,0,360-161.18,360-360S558.82,0,360,0ZM360,655.52c-60.17,0-116.13-17.98-162.82-48.87l-110.49,28.14,30.99-105.61c-33.53-47.93-53.2-106.26-53.2-169.19,0-163.21,132.31-295.52,295.52-295.52s295.52,132.31,295.52,295.52-132.31,295.52-295.52,295.52Z"/>
+    <path d="M444.35,407.52l87.1,41.06c4,1.88,6.56,5.94,6.2,10.34-.94,11.46-5.54,34.43-26.13,55.02-58.12,58.12-162.49-7.64-166.74-10.18-25.67-13.79-50.06-32.24-73.19-55.36-23.12-23.12-41.58-47.52-55.37-73.19-2.55-4.24-68.31-108.61-10.18-166.74,20.59-20.59,43.56-25.19,55.02-26.13,4.41-.36,8.46,2.2,10.34,6.2l41.07,87.1c1.94,4.12,1.09,9.02-2.13,12.24l-30.61,30.61c-6.62,6.62-8.56,16.93-4,25.11,11.17,20.03,26.19,39.32,43.59,57.07,17.75,17.4,37.04,32.43,57.07,43.59,8.18,4.56,18.48,2.62,25.11-4l30.61-30.61c3.22-3.22,8.12-4.08,12.24-2.13Z"/>
+  </svg>
+</a>
+
+</body>
+</html>

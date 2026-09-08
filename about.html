@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Cristina Luque, texture artist | Rusto</title>
+<meta name="description" content="Rusto — Beyond Vantage. The philosophy, the material and the artist behind Rusto. Cristina Luque, born in Seville, working between Dublin and Girona.">
+<link rel="canonical" href="https://rustoart.com/about.html">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="About — Cristina Luque, texture artist">
+<meta property="og:description" content="Rusto — Beyond Vantage. The philosophy, the material and the artist.">
+<meta property="og:image" content="https://rustoart.com/assets/cristina.jpg">
+<meta property="og:url" content="https://rustoart.com/about.html">
+<meta property="og:site_name" content="Rusto">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+
+    @font-face {
+        font-family: 'Canela';
+        src: url('assets/Canela-Light.otf') format('opentype');
+        font-weight: 300; font-style: normal; font-display: swap;
+    }
+
+    :root {
+        --ink: #5E504C; --cloud: #FBF9F6;
+        --rule: rgba(94,80,76,0.20); --muted: rgba(94,80,76,0.72);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--cloud); color: var(--ink);
+        line-height: 1.5; padding: 40px 5% 0;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1180px; margin: 0 auto; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ---------- Header ---------- */
+
+    .header-meta {
+        display: flex; justify-content: space-between; align-items: baseline;
+        gap: 20px;
+        font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase;
+        color: var(--muted);
+        padding-bottom: 18px; margin-bottom: 56px;
+        border-bottom: 1px solid var(--rule);
+    }
+    .header-meta a:hover { color: var(--ink); }
+    /* "← Home" y "[ Rusto ]" son unidades: partirlos por la mitad
+       es lo que descolocaba la cabecera en móvil. */
+    .header-meta a { white-space: nowrap; }
+    .header-nav { display: flex; gap: 26px; }
+
+    /* ---------- Title ---------- */
+
+    .main-title {
+        font-family: 'Canela', Georgia, serif;
+        font-size: clamp(2.4rem, 5.6vw, 4.4rem);
+        font-weight: 300; letter-spacing: -1px; line-height: 1.06;
+        margin-bottom: 20px;
+    }
+    .main-title em { font-style: italic; }
+    .main-standfirst {
+        font-size: 1.15rem; font-weight: 300; line-height: 1.7;
+        color: var(--muted); max-width: 46ch; margin-bottom: 72px;
+    }
+
+    /* ---------- Layout ---------- */
+
+    .content-grid {
+        display: grid; grid-template-columns: 5fr 7fr;
+        gap: clamp(40px, 6vw, 88px); align-items: start;
+    }
+
+    /* Left column sticks while the long text scrolls past it. */
+    .left-column { position: sticky; top: 40px; }
+
+    /* ---------- Portrait ---------- */
+
+    .portrait { margin: 0; }
+    .portrait img {
+        display: block; width: 100%; height: auto;
+        box-shadow: 0 18px 50px rgba(94,80,76,0.16);
+    }
+    .portrait figcaption {
+        margin-top: 16px; padding-top: 12px;
+        border-top: 1px solid var(--rule);
+        font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    .identity { margin-top: 34px; padding-top: 20px; border-top: 1px solid var(--rule); }
+    .artist-name {
+        font-family: 'Canela', Georgia, serif;
+        font-weight: 300; font-size: 2rem; line-height: 1.1; margin-bottom: 6px;
+    }
+    .artist-role {
+        font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+        color: var(--muted); margin-bottom: 14px;
+    }
+    .artist-place {
+        font-size: 0.86rem; font-weight: 300; color: var(--muted);
+    }
+
+    /* ---------- Editorial text blocks ---------- */
+
+    .block { margin-bottom: 56px; }
+
+    .section-title {
+        font-family: 'Canela', Georgia, serif;
+        font-weight: 300; font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+        line-height: 1.1; margin-bottom: 14px;
+    }
+
+    .lead {
+        font-family: 'Canela', Georgia, serif;
+        font-weight: 300; font-style: italic;
+        font-size: clamp(1.2rem, 2vw, 1.5rem);
+        line-height: 1.4; color: var(--ink);
+        max-width: 28ch; margin-bottom: 22px;
+    }
+
+    .text {
+        font-size: 1.02rem; font-weight: 300; line-height: 1.85;
+        color: var(--muted); max-width: 46ch;
+        padding-left: 20px; border-left: 1px solid var(--rule);
+    }
+    .text + .text { margin-top: 18px; }
+
+    .bv-group {
+        padding-bottom: 8px; margin-bottom: 64px;
+        border-bottom: 1px solid var(--rule);
+    }
+    .bv-group .block:last-child { margin-bottom: 40px; }
+
+    /* Cristina's own account — first person, so it gets more air
+       and drops the marginal rule. It is a voice, not a description. */
+    .bio .text {
+        border-left: none; padding-left: 0;
+        max-width: 52ch; color: var(--ink);
+    }
+    .bio { padding-top: 44px; border-top: 1px solid var(--rule); }
+
+    /* ---------- CTA ---------- */
+
+    .about-cta {
+        display: flex; justify-content: space-between; align-items: baseline;
+        gap: 24px; flex-wrap: wrap;
+        margin-top: 80px; padding-top: 26px;
+        border-top: 1px solid var(--rule);
+    }
+    .about-cta-note { font-size: 1rem; font-weight: 300; color: var(--muted); }
+    .about-cta-link {
+        font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase;
+        border-bottom: 1px solid var(--rule); padding-bottom: 3px;
+    }
+    .about-cta-link:hover { border-color: var(--ink); }
+
+    footer {
+        display: flex; justify-content: space-between; gap: 20px;
+        margin-top: 90px; padding: 26px 0 40px;
+        border-top: 1px solid var(--rule);
+        font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    /* Cabecera en dos filas por debajo de 720px:
+       arriba Home y [ Rusto ], debajo la navegación a todo el ancho.
+       El menú es lo último del DOM en este orden, de ahí el order:3. */
+    @media (max-width: 720px) {
+        .header-meta {
+            flex-wrap: wrap;
+            row-gap: 0;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            margin-bottom: 44px;
+        }
+        .header-nav {
+            order: 3;
+            flex-basis: 100%;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid var(--rule);
+        }
+    }
+
+    @media (max-width: 900px) {
+        body { padding: 32px 6% 0; }
+        .content-grid { grid-template-columns: 1fr; gap: 52px; }
+        .left-column { position: static; }
+        .main-standfirst { margin-bottom: 44px; }
+        .text { max-width: none; }
+        .header-nav { gap: 18px; }
+        footer { margin-top: 64px; }
+    }
+
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+    <div class="header-meta">
+        <a href="index.html">&larr; Home</a>
+        <nav class="header-nav">
+            <a href="gallery.html">Gallery</a>
+            <a href="index.html#placed">Placed</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+        <a href="index.html">[ Rusto ]</a>
+    </div>
+
+    <h1 class="main-title">Rusto &ndash; <em>Beyond Vantage</em></h1>
+    <p class="main-standfirst">Perspective changes everything.</p>
+
+    <div class="content-grid">
+
+        <!-- Columna izquierda: la artista -->
+        <div class="left-column">
+            <figure class="portrait">
+                <img src="assets/cristina.jpg"
+                     alt="Cristina Luque beside one of her large-format texture paintings"
+                     width="800" height="1421">
+                <figcaption>Placed in a Dublin home, 2026</figcaption>
+            </figure>
+
+            <div class="identity">
+                <div class="artist-name">Cristina Luque</div>
+                <div class="artist-role">Artist &middot; Texture Painter</div>
+                <div class="artist-place">Born in Seville. Working between Dublin and Girona.</div>
+            </div>
+        </div>
+
+        <!-- Columna derecha: el pensamiento -->
+        <div class="right-column">
+
+            <div class="bv-group">
+                <div class="block">
+                    <p class="lead">Abstract artworks that reinterpret the Earth from an aerial perspective.</p>
+                    <p class="text">
+                        Handcrafted using wooden structures, natural pigments, and rich
+                        textures, each piece transcends decoration, inviting you to pause,
+                        reflect, and discover a new way of seeing the world.
+                    </p>
+                </div>
+
+                <div class="block">
+                    <h2 class="section-title">Beyond Vantage</h2>
+                    <p class="lead">A way of seeing. A way of living.</p>
+                    <p class="text">
+                        Changing your perspective reveals new forms, new connections,
+                        and new possibilities.
+                    </p>
+                    <p class="text">
+                        Beyond Vantage is the philosophy behind every Rusto piece,
+                        inviting you to see the world beyond the obvious.
+                    </p>
+                </div>
+            </div>
+
+            <div class="block">
+                <h2 class="section-title">Rusto</h2>
+                <p class="lead">An Artistic Language Inspired by the Earth.</p>
+                <p class="text">
+                    Rusto is not a found word. It is a word created to define a
+                    distinctive artistic language.
+                </p>
+                <p class="text">
+                    Inspired by geological formations and natural phenomena, it
+                    transforms the Earth into abstract compositions where materiality,
+                    texture, and relief take center stage. Each piece begins with an
+                    aerial perspective, revealing patterns, forms, and landscapes that
+                    often go unnoticed.
+                </p>
+            </div>
+
+            <div class="block">
+                <h2 class="section-title">Material</h2>
+                <p class="lead">Where Nature Takes Shape.</p>
+                <p class="text">
+                    Rusto's artworks are handcrafted on wooden structures, featuring
+                    richly textured surfaces that bring depth and character, finished
+                    with natural pigments.
+                </p>
+                <p class="text">
+                    No two surfaces are alike. Their irregularities are part of the
+                    creative process, reflecting the authenticity of handmade
+                    craftsmanship.
+                </p>
+                <p class="text">
+                    Unique and customizable pieces that preserve the essence of
+                    materiality and the imperfect beauty of nature.
+                </p>
+            </div>
+
+            <div class="block bio">
+                <h2 class="section-title">Cristina Luque</h2>
+                <p class="lead">The Artist Behind Rusto.</p>
+                <p class="text">
+                    I was born in Seville and now live in Dublin. For years, I followed
+                    the path that seemed right: a university degree, a master's degree,
+                    a good job, new languages, and milestones achieved. Yet with every
+                    goal I reached, I felt further away from what I was truly looking for.
+                </p>
+                <p class="text">
+                    Moving to Ireland changed that perspective. Uncertainty, change, and
+                    distance led me to realize that I wanted to build a life guided by
+                    curiosity rather than inertia.
+                </p>
+                <p class="text">
+                    That was when painting found me. Not as a hobby, but as a way to
+                    reconnect with myself. Creating became a way to connect with
+                    materiality, slow down, and realize that the best answers often
+                    appear when we dare to look from a different perspective.
+                </p>
+                <p class="text">
+                    That's how Rusto was born. A project where my way of living and my
+                    way of creating come together to give life to artworks that invite
+                    others to discover that every transformation begins with a new
+                    perspective.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="about-cta">
+        <span class="about-cta-note">Every piece is an original, made once.</span>
+        <a href="gallery.html" class="about-cta-link">View the gallery &rarr;</a>
+    </div>
+
+    <footer>
+        <div>[ About ]</div>
+        <div>[ 2026 ]</div>
+        <div>[ Rusto ]</div>
+    </footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Cristina Luque",
+  "jobTitle": "Artist, Texture Painter",
+  "url": "https://rustoart.com/about.html",
+  "image": "https://rustoart.com/assets/cristina.jpg",
+  "birthPlace": { "@type": "Place", "name": "Seville, Spain" },
+  "workLocation": [
+    { "@type": "Place", "name": "Dublin, Ireland" },
+    { "@type": "Place", "name": "Girona, Spain" }
+  ],
+  "brand": { "@type": "Brand", "name": "Rusto" }
+}
+</script>
+</body>
+</html>

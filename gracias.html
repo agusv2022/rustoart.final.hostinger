@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message received — Rusto</title>
+<meta name="description" content="Your message has reached Cristina Luque. She reads and answers every enquiry herself.">
+<link rel="canonical" href="https://rustoart.com/gracias.html">
+<!-- Página de confirmación: no debe aparecer en Google ni competir con la home -->
+<meta name="robots" content="noindex, follow">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+@font-face {
+  font-family: "Canela";
+  src: url("assets/Canela-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --white: #FBFAF8;
+  --lino: #F3EFE9;
+  --arena: #E8E0D6;
+  --taupe: #B8ADA0;
+  --tierra: #7A6653;
+  --sand: #574940;
+  --carbon: #15130F;
+
+  --font-display: "Canela", Georgia, serif;
+  --font-accent: "Cormorant Garamond", Georgia, serif;
+
+  --rule: rgba(87, 73, 64, 0.20);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-accent);
+  background: var(--white);
+  color: var(--sand);
+  line-height: 1.6;
+  padding: 40px 5% 0;
+  -webkit-font-smoothing: antialiased;
+  /* Empuja el footer abajo aunque la página tenga poco contenido */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
+
+/* ---------- Cabecera ---------- */
+
+.header-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tierra);
+  padding-bottom: 18px;
+  margin-bottom: clamp(60px, 12vh, 120px);
+  border-bottom: 1px solid var(--rule);
+}
+.header-meta a:hover { color: var(--sand); }
+    .header-meta a { white-space: nowrap; }
+
+/* ---------- Bloque principal ---------- */
+
+.main { max-width: 640px; }
+
+.eyebrow {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--tierra);
+  margin-bottom: 26px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(44px, 8vw, 92px);
+  line-height: 1.14;
+  letter-spacing: -1px;
+  color: var(--carbon);
+  /* Canela Light itálica vuela por debajo y a la derecha: se le da aire */
+  padding: 0 0.12em 0.22em 0;
+  margin-bottom: 28px;
+}
+.title em { font-style: italic; color: var(--tierra); }
+
+.lead {
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--sand);
+  max-width: 34ch;
+}
+
+/* ---------- Qué pasa ahora ----------
+   Mismo dispositivo que las fichas de obra: allí lista los datos del cuadro,
+   aquí lista los del envío. La estructura dice algo cierto del contenido. */
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  margin: 44px 0;
+  padding: 26px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.fact-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-bottom: 6px;
+}
+.fact-value {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--sand);
+}
+
+/* ---------- Acciones ---------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 34px;
+  border-radius: 2px;
+  border: 1px solid var(--sand);
+  background: var(--sand);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+.btn:hover { background: var(--white); color: var(--sand); }
+
+.text-link {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--tierra);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 3px;
+  transition: border-color 0.35s ease, color 0.35s ease;
+}
+.text-link:hover { color: var(--sand); border-color: var(--sand); }
+
+/* ---------- Pie ---------- */
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: clamp(70px, 14vh, 130px);
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--taupe);
+}
+
+/* ---------- Entrada ---------- */
+
+.main > * {
+  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.main > *:nth-child(2) { animation-delay: 0.08s; }
+.main > *:nth-child(3) { animation-delay: 0.16s; }
+.main > *:nth-child(4) { animation-delay: 0.24s; }
+.main > *:nth-child(5) { animation-delay: 0.32s; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main > * { animation: none; }
+  * { transition: none !important; }
+}
+
+@media (max-width: 640px) {
+  body { padding: 28px 6% 0; }
+  .facts { gap: 28px; }
+  .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header-meta">
+    <a href="index.html">&larr; Home</a>
+    <div>[ 2026 ]</div>
+    <a href="index.html">[ Rusto ]</a>
+  </div>
+
+  <main class="main">
+    <span class="eyebrow">Message received</span>
+
+    <h1 class="title">Thank you for <em>writing.</em></h1>
+
+    <p class="lead">
+      Your message is with Cristina. She reads every enquiry herself and
+      replies to the address you left.
+    </p>
+
+    <div class="facts">
+      <div>
+        <span class="fact-label">Usual reply</span>
+        <span class="fact-value">Within 24 hours</span>
+      </div>
+      <div>
+        <span class="fact-label">Who answers</span>
+        <span class="fact-value">Cristina Luque</span>
+      </div>
+      <div>
+        <span class="fact-label">Studio</span>
+        <span class="fact-value">Girona &amp; Dublin</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a class="btn"
+         href="https://wa.me/34638766194?text=Hi%21%20I%27ve%20just%20sent%20a%20message%20through%20the%20website%20and%20would%20like%20to%20continue%20here."
+         target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a>
+      <a class="text-link" href="gallery.html">Back to the works &rarr;</a>
+    </div>
+  </main>
+
+  <footer>
+    <div>[ Thank you ]</div>
+    <div>[ 2026 ]</div>
+    <div>[ Rusto ]</div>
+  </footer>
+
+</div>
+</body>
+</html>
